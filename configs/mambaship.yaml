@@ -1,0 +1,57 @@
+# MambaShip Configuration
+
+# Model
+model:
+  in_channels: 3
+  num_classes: 7
+  backbone_channels: [64, 128, 256, 512, 1024]
+  d_state: 16
+  num_queries: 300
+
+# Dataset
+data:
+  train: datasets/esea/images/train
+  val: datasets/esea/images/val
+  test: datasets/esea/images/test
+  names:
+    0: Liner
+    1: Bulk Carrier
+    2: Warship
+    3: Sailboat
+    4: Canoe
+    5: Container Ship
+    6: Fishing Boat
+
+# Training
+train:
+  epochs: 300
+  batch_size: 128
+  img_size: 640
+  optimizer: SGD
+  lr0: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  warmup_momentum: 0.8
+  amp: true
+
+# Loss weights
+loss:
+  cls: 0.5
+  box: 7.5
+  dfl: 1.5
+
+# Augmentation
+augment:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  erasing: 0.4
+  auto_augment: randaugment
